@@ -1,6 +1,6 @@
 """Make speech on this machine with a Piper voice, so no text leaves the house.
 
-`piper` comes from the `google` extra and is imported only when a voice is loaded.
+`piper_tts` comes from the `google` extra and is imported only when a voice is loaded.
 """
 
 import io
@@ -13,7 +13,7 @@ class PiperSpeech:
     """Text to a 16-bit mono wav with a loaded Piper voice."""
 
     def __init__(self, voice: Any, lead_in_seconds: float = 0.5) -> None:
-        """`voice` is a `piper.PiperVoice`; `lead_in_seconds` of silence come first.
+        """`voice` is a `piper_tts.PiperVoice`; `lead_in_seconds` of silence come first.
 
         Speakers often miss the start of a clip while they wake up.
         """
@@ -38,6 +38,6 @@ def load_piper(model: Path, lead_in_seconds: float = 0.5) -> PiperSpeech:
     """Load the Piper voice `model` (.onnx, with its .onnx.json next to it) on the CPU."""
     if not model.is_file():
         raise FileNotFoundError(f"Piper voice {model} not found")
-    from piper import PiperVoice  # noqa: PLC0415  (only the google extra installs it)
+    from piper_tts import PiperVoice  # noqa: PLC0415  (only the google extra installs it)
 
     return PiperSpeech(PiperVoice.load(model), lead_in_seconds)

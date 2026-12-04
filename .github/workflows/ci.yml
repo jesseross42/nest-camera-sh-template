@@ -7,8 +7,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: make setup
       - run: make check
 
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     # Tests that need PostgreSQL start it with Testcontainers (Docker is on the runner).
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: make setup
       - run: make test

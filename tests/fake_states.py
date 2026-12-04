@@ -1,6 +1,7 @@
 """Test-only States and a Model for them, so the machinery is tested without the example
 States. Use the `test_states` fixture (conftest.py) to register them for one test."""
 
+from collections.abc import Mapping
 from datetime import datetime
 from typing import ClassVar
 
@@ -33,7 +34,7 @@ class Dark(State):
     """Moves to `light` on a bright Frame."""
 
     name: ClassVar[str] = "dark"
-    models: ClassVar[dict[str, int]] = {"bright": 1}
+    models: ClassVar[Mapping[str, int]] = {"bright": 1}
 
     def next(self, output: ModelOutput) -> Transition:
         seen = output.get("bright", Brightness)
@@ -46,7 +47,7 @@ class Light(State):
     """Checks every second Frame; counts dark ones; can be asked for by voice."""
 
     name: ClassVar[str] = "light"
-    models: ClassVar[dict[str, int]] = {"bright": 2}
+    models: ClassVar[Mapping[str, int]] = {"bright": 2}
     voice_names: ClassVar[tuple[str, ...]] = ("lights on",)
 
     dark_frames: int = 0

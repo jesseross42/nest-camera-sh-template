@@ -5,6 +5,7 @@
 TODO(template): replace the example States with your own, one State per file.
 """
 
+from collections.abc import Mapping
 from typing import ClassVar
 
 from camwatch.model_output import ModelOutput
@@ -21,7 +22,7 @@ class PersonAtDesk(State):
     """Check with Model X every fourth Frame that the person is still there."""
 
     name: ClassVar[str] = "person_at_desk"
-    models: ClassVar[dict[str, int]] = {"model_x": 4}
+    models: ClassVar[Mapping[str, int]] = {"model_x": 4}
 
     missing: int = 0
     """Checked Frames in a row with no person in them."""

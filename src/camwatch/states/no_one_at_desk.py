@@ -3,6 +3,7 @@
 TODO(template): replace the example States with your own, one State per file.
 """
 
+from collections.abc import Mapping
 from typing import ClassVar
 
 from camwatch.model_output import ModelOutput
@@ -19,7 +20,7 @@ class NoOneAtDesk(State):
     """Watch for a person with Model X on every second Frame."""
 
     name: ClassVar[str] = "no_one_at_desk"
-    models: ClassVar[dict[str, int]] = {"model_x": 2}
+    models: ClassVar[Mapping[str, int]] = {"model_x": 2}
     voice_names: ClassVar[tuple[str, ...]] = ("back at work", "watching")
 
     seen: int = 0
